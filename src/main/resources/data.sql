@@ -1,0 +1,3 @@
+MERGE INTO students (id, STUDENT_GROUP, course) KEY(id)  VALUES (41830043, 418301, 2);
+MERGE INTO students (id, STUDENT_GROUP, course) KEY(id)  VALUES (31830025, 318301, 3);
+MERGE INTO students (id, STUDENT_GROUP, course) KEY(id)  VALUES (51830043, 518301, 1);

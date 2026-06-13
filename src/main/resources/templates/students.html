@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о студентах</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 100px; }
+        button { cursor: pointer; }
+        .btn-delete { color: white; background-color: #ff4d4d; border: none; padding: 5px 10px; }
+        .btn-add { background-color: #4CAF50; color: white; border: none; padding: 8px 15px; }
+        .error-message { color: #ff4d4d; font-size: 0.85em; display: block; margin-left: 100px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>Информация о студентах</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Группа</th>
+        <th>Курс</th>
+        <th>Действие</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}">1</td>
+        <td th:text="${student.group}">Группа</td>
+        <td th:text="${student.course}">Курс</td>
+        <td>
+            <form th:action="@{/students/delete/{id}(id=${student.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn-delete">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Добавить студента</h2>
+<form th:action="@{/students/add}" th:object="${newStudent}" method="post">
+    <div class="form-group">
+        <label for="id">Id:</label>
+        <input type="text" id="id" th:field="*{id}" /> <span class="error-message" th:if="${#fields.hasErrors('id')}" th:errors="*{id}">Ошибка ID</span> </div>
+
+    <div class="form-group">
+        <label for="group">Группа:</label>
+        <input type="text" id="group" th:field="*{group}" />
+        <span class="error-message" th:if="${#fields.hasErrors('group')}" th:errors="*{group}">Ошибка группы</span>
+    </div>
+
+    <div class="form-group">
+        <label for="course">Курс:</label>
+        <input type="text" id="course" th:field="*{course}" />
+        <span class="error-message" th:if="${#fields.hasErrors('course')}" th:errors="*{course}">Ошибка курса</span>
+    </div>
+
+
+    <button type="submit" class="btn-add">Добавить</button>
+</form>
+
+</body>
+</html>
