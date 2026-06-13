@@ -16,7 +16,7 @@ public class StudentsRepository {
     private final RowMapper<StudentsEntity> studentsEntityRowMapper = (rs, rowNum) ->
             new StudentsEntity(
                     rs.getLong("id"),
-                    rs.getLong("STUDENT_GROUP"),   // ← важно!
+                    rs.getLong("STUDENT_GROUP"),
                     rs.getLong("course")
             );
 
@@ -27,7 +27,6 @@ public class StudentsRepository {
 
 
     public void save(StudentsEntity studentsEntity) {
-        // Проверяем, существует ли уже такой id
         String checkSql = "SELECT COUNT(*) FROM students WHERE id = ?";
         Integer count = jdbcTemplate.queryForObject(checkSql, Integer.class, studentsEntity.getId());
 

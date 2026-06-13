@@ -13,13 +13,13 @@ import org.springframework.data.relational.core.mapping.Table;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table("students") // Явно указываем имя таблицы
+@Table("students")
 public class StudentsEntity {
 
-    @Id // Говорим Spring Data, что это первичный ключ
+    @Id
     private Long id;
 
-    @Column("STUDENT_GROUP") // Меняем имя колонки для базы данных
+    @Column("STUDENT_GROUP")
     private Long group;
 
     private Long course;
